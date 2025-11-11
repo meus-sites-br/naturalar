@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Naturalar | O Santuário Digital para sua Vida</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fundo-principal': 'var(--fundo-principal)',
+                        'fundo-secao-alternativa': 'var(--fundo-secao-alternativa)',
+                        'fundo-card': 'var(--fundo-card)',
+                        'fundo-escuro': 'var(--fundo-escuro)',
+                        'cor-titulo': 'var(--cor-titulo)',
+                        'cor-texto': 'var(--cor-texto)',
+                        'cor-texto-claro': 'var(--cor-texto-claro)',
+                        'cta-primaria': 'var(--cta-primaria)',
+                        'cta-secundaria': 'var(--cta-secundaria)',
+                        'cor-borda-suave': 'var(--cor-borda-suave)',
+                    },
+                    fontFamily: {
+                        'sans': ['Lato', 'sans-serif'],
+                        'heading': ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        :root{
+            --fundo-principal: #bec092; 
+            --fundo-secao-alternativa: #f8fbca; 
+            --fundo-card: #86895d; 
+            
+            --fundo-escuro: #86895d;
+            --cor-titulo: #272b00; 
+            --cor-texto: #f8fbca; 
+            --cor-texto-claro: #f8fbca; 
+
+            --cta-primaria: #54582f; 
+            --cta-primaria-hover: #86895d;
+            --cta-secundaria: #272b00; 
+            --cta-secundaria-hover: #bec092;
+
+            --cor-borda-suave: rgba(84, 88, 47, 0.1);
+        }
+
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        
+        body{
+            font-family:var(--font-body);
+            background: var(--fundo-principal);
+            color:var(--cor-texto);
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+
+        h1,h2,h3,h4,h5{font-family:var(--font-heading); color:var(--cor-titulo); font-weight:700}
+
+        #main-header {
+            transition: background-color 0.4s ease, box-shadow 0.4s ease;
+        }
+        #main-header.header-scrolled {
+            background-color: var(--fundo-card);
+            color: var(--cor-texto);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        #main-header .nav-link {
+            color: var(--cor-texto-claro);
+            transition: color 0.4s ease;
+        }
+        #main-header.header-scrolled .nav-link {
+            color: var(--cor-texto);
+        }
+        #main-header.header-scrolled .nav-link:hover {
+            color: var(--cor-titulo);
+        }
+
+        @layer components{
+            .content-card{
+                background: var(--fundo-card); 
+                border-radius: 16px;
+                box-shadow: 0 8px 30px rgba(39, 43, 0, 0.1), 0 2px 10px rgba(39, 43, 0, 0.05);
+                transition: transform .35s, box-shadow .35s;
+                overflow:hidden;
+            }
+            .content-card:hover{
+                transform: translateY(-8px);
+                box-shadow: 0 18px 50px rgba(39, 43, 0, 0.15), 0 6px 24px rgba(39, 43, 0, 0.1);
+            }
+
+            .product-card {
+                background: var(--fundo-card);
+                border-radius: 16px;
+                overflow: hidden;
+                box-shadow: 0 8px 30px rgba(39, 43, 0, 0.1);
+                transition: all .35s ease;
+            }
+            .product-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 18px 50px rgba(39, 43, 0, 0.15);
+            }
+            
+            .cta-button{ background: linear-gradient(90deg,var(--cta-primaria), var(--cta-primaria-hover)); color: #fff; padding: .7rem 1.4rem; border-radius:9999px; display:inline-block; font-weight: 500; transition: transform 0.3s ease; }
+            .cta-button:hover { transform: scale(1.05); }
+            .cta-button.secondary{ background: linear-gradient(90deg,var(--cta-secundaria), var(--cta-secundaria-hover)); color: #fff; font-weight: 500; }
+
+            .about-us-grid{ 
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                align-items: center;
+            }
+            @media (min-width: 768px){
+                .about-us-grid{ grid-template-columns: 1fr 1fr; gap: 4rem; }
+            }
+            
+            .carousel-container{ -ms-overflow-style:none; scrollbar-width:none }
+            .carousel-container::-webkit-scrollbar{ display:none }
+            
+            .carousel-button {
+                background: var(--fundo-card);
+                color: var(--cor-texto);
+                border-radius: 9999px;
+                padding: 0.5rem;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                transition: all 0.3s ease;
+                z-index: 10;
+            }
+            .carousel-button:hover {
+                transform: scale(1.1);
+                background: var(--cta-primaria);
+                color: white;
+            }
+            
+            .chat-bubble { 
+                background: linear-gradient(180deg, var(--cta-primaria), var(--cta-primaria-hover)); 
+                color: var(--cor-texto-claro); 
+                box-shadow: 0 10px 25px rgba(84, 88, 47, 0.3); 
+                display: flex; 
+                align-items: center; 
+                justify-content: center;
+            }
+            .chat-window { 
+                background: var(--fundo-card); 
+                border-radius: 16px; 
+                box-shadow: 0 20px 55px rgba(39, 43, 0, 0.15); 
+            }
+            .chat-header { 
+                background: transparent; 
+                border-bottom: 1px solid rgba(248, 251, 202, 0.1); 
+            }
+            .chat-message-bot { 
+                background: var(--fundo-secao-alternativa); 
+                color: var(--cor-titulo); 
+                align-self: flex-start; 
+            }
+            .chat-message-user { 
+                background: linear-gradient(90deg, var(--cta-secundaria), var(--cta-secundaria-hover)); 
+                color: var(--cor-texto-claro); 
+                align-self: flex-end; 
+            }
+            
+            .chat-suggestion { 
+                background: transparent; 
+                border: 1px solid rgba(84, 88, 47, 0.3); 
+                color: var(--cor-titulo); 
+                transition: all 0.2s ease; 
+                flex-shrink: 0;
+                width: 200px; 
+                white-space: normal; 
+            }
+            .chat-suggestion:hover { 
+                transform: translateX(6px); 
+                background: var(--fundo-secao-alternativa); 
+            }
+            .chat-scroll-button {
+                background: rgba(248, 251, 202, 0.2);
+                color: var(--cor-titulo);
+                border-radius: 50%;
+                width: 28px;
+                height: 28px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+            .chat-scroll-button:hover {
+                background: var(--fundo-secao-alternativa);
+            }
+
+            #meditation-player {
+                transition: opacity 0.3s ease;
+            }
+            .breather-circle {
+                background: var(--fundo-card);
+                width: 250px;
+                height: 250px;
+                transition: all 3s ease-in-out;
+                animation: breathAnimation 12s ease-in-out infinite;
+            }
+            @keyframes breathAnimation {
+                0%   { transform: scale(0.8); opacity: 0.8; } /* Expire */
+                33%  { transform: scale(1); opacity: 1; }   /* Inspire */
+                66%  { transform: scale(1); opacity: 1; }   /* Hold */
+                100% { transform: scale(0.8); opacity: 0.8; } /* Expire */
+            }
+
+            #product-modal {
+                transition: opacity 0.3s ease;
+            }
+            #modal-benefits-list li {
+                display: flex;
+                align-items: flex-start;
+                gap: 0.75rem; 
+                color: var(--cor-titulo);
+                line-height: 1.6;
+                margin-bottom: 0.75rem;
+            }
+            #modal-benefits-list li i {
+                flex-shrink: 0;
+                width: 20px;
+                height: 20px;
+                color: var(--cta-primaria);
+                margin-top: 2px;
+            }
+
+            /* --- [NOVO] MODAL DE ARTIGO DO BLOG --- */
+            #blog-modal {
+                transition: opacity 0.3s ease;
+            }
+            /* Estilos para o conteúdo do artigo dentro do modal */
+            .article-content {
+                color: var(--cor-titulo);
+                line-height: 1.7;
+            }
+            .article-content h3 {
+                font-size: 1.5rem; /* 24px */
+                font-weight: 700;
+                color: var(--cor-titulo);
+                margin-top: 2rem; /* 32px */
+                margin-bottom: 1rem; /* 16px */
+            }
+            .article-content p {
+                font-family: var(--font-body);
+                font-size: 1rem; /* 16px */
+                color: var(--fundo-card); /* Um pouco mais suave que o título */
+                margin-bottom: 1.5rem; /* 24px */
+            }
+            .article-content img {
+                border-radius: 12px;
+                margin-top: 1rem;
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50">
+        <nav class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#inicio" class="text-3xl font-heading font-bold nav-link" title="Página Inicial Naturalar">
+                    Naturalar
+                </a>
+                
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#digitais" class="nav-link font-medium hover:text-white transition-colors duration-300">Indicações</a>
+                    <a href="#meditacao" class="nav-link font-medium hover:text-white transition-colors duration-300">Meditação</a>
+                    <a href="#blog" class="nav-link font-medium hover:text-white transition-colors duration-300">Blog</a>
+                    <a href="#sobre" class="nav-link font-medium hover:text-white transition-colors duration-300">Sobre</a>
+                    <a href="#faq" class="nav-link font-medium hover:text-white transition-colors duration-300">FAQ</a>
+                </div>
+
+                <a href="#contato" class="hidden md:flex cta-button text-white px-5 py-2 text-sm font-medium hover:opacity-95">
+                    Contato
+                </a>
+
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="nav-link focus:outline-none" aria-label="Abrir Menu">
+                        <i data-feather="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <div id="mobile-menu" class="md:hidden hidden bg-[var(--fundo-card)] shadow-lg">
+            <a href="#digitais" class="block py-3 px-6 text-cor-texto hover:bg-[var(--fundo-secao-alternativa)] font-medium">Indicações</a>
+            <a href="#meditacao" class="block py-3 px-6 text-cor-texto hover:bg-[var(--fundo-secao-alternativa)] font-medium">Meditação</a>
+            <a href="#blog" class="block py-3 px-6 text-cor-texto hover:bg-[var(--fundo-secao-alternativa)] font-medium">Blog</a>
+            <a href="#sobre" class="block py-3 px-6 text-cor-texto hover:bg-[var(--fundo-secao-alternativa)] font-medium">Sobre</a>
+            <a href="#faq" class="block py-3 px-6 text-cor-texto hover:bg-[var(--fundo-secao-alternativa)] font-medium">FAQ</a>
+            <a href="#contato" class="block py-3 px-6 text-cor-texto hover:bg-[var(--fundo-secao-alternativa)] font-medium">Contato</a>
+        </div>
+    </header>
+
+    <main>
+        
+        <section id="inicio" class="h-screen min-h-[700px] flex items-center justify-center text-center text-white relative" data-aos="fade-in">
+            <div class="absolute inset-0 bg-black/30 z-10"></div>
+            
+            <img src="IMG/capa.png" 
+                 alt="Ambiente calmo Naturalar" 
+                 class="absolute inset-0 w-full h-full object-cover">
+                 
+            <div class="container mx-auto px-4 z-20 relative" data-aos="fade-up" data-aos-duration="1000">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-heading font-bold leading-tight mb-4 text-white">Onde o bem-estar começa.</h1>
+                <p class="text-lg md:text-2xl mb-8 max-w-2xl mx-auto text-gray-200 leading-relaxed">Transforme seu lar, cuide da sua mente e floresça.</p>
+                <a href="#digitais" class="cta-button font-heading font-bold py-3 px-8 rounded-full text-lg hover:opacity-95 transition-all duration-300 shadow-lg">
+                    Comece sua jornada
+                </a>
+            </div>
+        </section>
+
+        <section id="digitais" class="py-24 bg-[var(--fundo-secao-alternativa)]" data-aos="fade-up">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-cor-titulo">Nossas Indicações Digitais</h2>
+                    <p class="text-lg text-[var(--fundo-card)] mt-4 max-w-2xl mx-auto leading-relaxed">
+                        Cursos e e-books que selecionamos para expandir sua mente e cultivar a calma.
+                    </p>
+                </div>
+
+                <div class="relative">
+                    <button id="digital-scroll-left" class="carousel-button absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 hidden md:block" aria-label="Anterior">
+                        <i data-feather="chevron-left" class="w-6 h-6"></i>
+                    </button>
+                    <button id="digital-scroll-right" class="carousel-button absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 hidden md:block" aria-label="Próximo">
+                        <i data-feather="chevron-right" class="w-6 h-6"></i>
+                    </button>
+
+                    <div id="digital-carousel" class="flex space-x-8 overflow-x-auto scroll-snap-x-mandatory carousel-container py-4 px-2">
+                        
+                        <div class="flex-shrink-0 w-72 sm:w-80 snap-center product-card" data-aos="fade-up" data-aos-delay="100">
+                            <img src="IMG/habitos2.png" alt="E-book Hábitos Que Transformam" class="w-full h-56 object-cover">
+                            <div class="p-5 text-center">
+                                <span class="text-xs font-semibold uppercase text-[var(--cta-primaria)]">E-BOOK | Por Flávia Regina Siqueira</span>
+                                <h3 class="text-xl font-bold text-cor-texto-claro mt-2 mb-2">Hábitos Que Transformam</h3>
+                                <p class="text-sm text-cor-texto-claro mb-4 leading-relaxed opacity-80 h-16 overflow-hidden">O passo a passo simples para trocar hábitos ruins por uma rotina de bem-estar e produtividade.</p>
+                                <p class="text-xl font-bold text-cor-texto-claro mb-4">R$ 97,00</p>
+                                <button class="cta-button secondary w-full text-center product-modal-button"
+                                    data-title="E-book: Hábitos Que Transformam"
+                                    data-producer="Por Flávia Regina Siqueira"
+                                    data-img="IMG/habitos1.png"
+                                    data-price="R$ 97,00"
+                                    data-link="https://kiwify.app/paOOYNl?afid=mo5DcVcB"
+                                    data-benefits="<li>Um guia prático para parar de procrastinar e construir a rotina que você sempre quis.</li><li>Aprenda o 'como' por trás da disciplina e transforme seus objetivos em hábitos diários.</li><li>Inclui bônus: Planner de Hábitos e Guia de Rotina Matinal.</li>">
+                                    Saber Mais
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex-shrink-0 w-72 sm:w-80 snap-center product-card" data-aos="fade-up" data-aos-delay="200">
+                            <img src="IMG/turbofit.jpg" alt="Curso Turbo Fit 30" class="w-full h-56 object-cover">
+                            <div class="p-5 text-center">
+                                <span class="text-xs font-semibold uppercase text-[var(--cta-primaria)]">CURSO | Por TITANIUM ASSESSORIA</span>
+                                <h3 class="text-xl font-bold text-cor-texto-claro mt-2 mb-2">Turbo Fit 30</h3>
+                                <p class="text-sm text-cor-texto-claro mb-4 leading-relaxed opacity-80 h-16 overflow-hidden">Mais que um treino: um programa de 30 dias que une corpo e mente.</p>
+                                <p class="text-xl font-bold text-cor-texto-claro mb-4">R$ 97,00</p>
+                                <button class="cta-button secondary w-full text-center product-modal-button"
+                                    data-title="Curso: Turbo Fit 30"
+                                    data-producer="Por TITANIUM ASSESSORIA ESPORTIVA LTDA"
+                                    data-img="IMG/turbofit2.jpg"
+                                    data-price="R$ 97,00"
+                                    data-link="https://kiwify.app/GNkBui6?afid=rPkSjrit"
+                                    data-benefits="<li>Treinos funcionais em casa (30 min, 3x por semana) para queimar gordura, mesmo para iniciantes.</li><li>Plano alimentar prático e equilibrado, focado em acelerar o metabolismo.</li><li>Suporte diário em grupo exclusivo de WhatsApp para garantir sua motivação.</li><li>Módulo exclusivo com psicóloga, abordando a relação emocional com a comida.</li>">
+                                    Saber Mais
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="flex-shrink-0 w-72 sm:w-80 snap-center product-card" data-aos="fade-up" data-aos-delay="300">
+                            <img src="IMG/vaa.jpg" alt="Curso Vencendo a Ansiedade" class="w-full h-56 object-cover">
+                            <div class="p-5 text-center">
+                                <span class="text-xs font-semibold uppercase text-[var(--cta-primaria)]">CURSO | Por Iago Santiago</span>
+                                <h3 class="text-xl font-bold text-cor-texto-claro mt-2 mb-2">Método Vencendo a Ansiedade</h3>
+                                <p class="text-sm text-cor-texto-claro mb-4 leading-relaxed opacity-80 h-16 overflow-hidden">Um método com aulas para te guiar no controle da ansiedade.</p>
+                                <p class="text-xl font-bold text-cor-texto-claro mb-4">R$ 12,90</p>
+                                <button class="cta-button secondary w-full text-center product-modal-button"
+                                    data-title="Método Vencendo a Ansiedade"
+                                    data-producer="Por Iago Santiago"
+                                    data-img="IMG/vaa2.jpeg"
+                                    data-price="R$ 12,90"
+                                    data-link="https://kiwify.app/cQetZyF?afid=zyzsa1aX"
+                                    data-benefits="<li>Um método completo para te guiar passo a passo.</li><li>Aprenda a controlar a ansiedade e o estresse diário com técnicas práticas.</li><li>Produto de baixo valor (Low Ticket) e acesso imediato.</li><li>Inclui material de apoio e bônus.</li>">
+                                    Saber Mais
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="sobre" class="py-24 bg-[var(--fundo-principal)]">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 about-us-grid">
+                <div class="about-us-image-container" data-aos="fade-right">
+                    <img src="IMG/meditação.png" alt="Ambiente de meditação" class="rounded-xl shadow-lg">
+                </div>
+                <div class="about-us-content" data-aos="fade-left">
+                    <span class="font-semibold text-lg text-[var(--cta-primaria)]">Nosso Propósito</span>
+                    <h2 class="text-3xl lg:text-4xl font-bold mt-2 mb-6">Seu Refúgio Pessoal Começa Aqui</h2>
+                    <p class="mb-4 text-base lg:text-lg leading-relaxed text-[var(--fundo-card)]">Em um mundo acelerado, acreditamos que nosso lar deve ser nosso principal refúgio. O verdadeiro bem-estar começa de dentro para fora, e o ambiente ao seu redor é o primeiro passo.</p>
+                    <p class="mb-8 text-base lg:text-lg leading-relaxed text-[var(--fundo-card)]">Por isso, nossa missão é dupla: oferecemos conteúdo e ferramentas práticas, como o Canto de Pausa e nosso blog, para ancorar sua rotina. Além disso, fazemos a curadoria das melhores indicações de produtos digitais (cursos e e-books) que realmente ajudam a transformar sua mente, seu corpo e seus hábitos.</p>
+                    <a href="#digitais" class="cta-button secondary inline-block font-heading font-medium py-3 px-6 rounded-full transition-opacity hover:opacity-95">
+                        Ver nossas indicações
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="meditacao" class="py-24 bg-[var(--fundo-secao-alternativa)]">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-cor-titulo">Nosso Canto de Pausa</h2>
+                    <p class="text-lg text-[var(--fundo-card)] mt-4 max-w-2xl mx-auto leading-relaxed">
+                        Encontre um momento para você. Escolha um exercício abaixo e apenas... respire.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="content-card p-8 text-center" data-aos="fade-up" data-aos-delay="100">
+                        <span class="text-4xl">🧘</span>
+                        <h3 class="text-xl font-bold text-cor-texto-claro mt-4 mb-2">Foco na Respiração</h3>
+                        <p class="text-sm text-cor-texto-claro opacity-80 mb-4">5 Minutos | Ancoragem</p>
+                        <p class="text-sm text-cor-texto-claro mb-6 leading-relaxed">Um clássico para ancorar sua mente no momento presente.</p>
+                        <button data-meditation="respiracao" class="cta-button secondary w-full meditation-start-button">Começar</button>
+                    </div>
+
+                    <div class="content-card p-8 text-center" data-aos="fade-up" data-aos-delay="200">
+                        <span class="text-4xl">🌬️</span>
+                        <h3 class="text-xl font-bold text-cor-texto-claro mt-4 mb-2">Respiração 4-4-4</h3>
+                        <p class="text-sm text-cor-texto-claro opacity-80 mb-4">3 Minutos | Guiada</p>
+                        <p class="text-sm text-cor-texto-claro mb-6 leading-relaxed">Use nosso guia visual para acalmar o sistema nervoso.</p>
+                        <button data-meditation="4-4-4" class="cta-button secondary w-full meditation-start-button">Começar</button>
+                    </div>
+
+                    <div class="content-card p-8 text-center" data-aos="fade-up" data-aos-delay="300">
+                        <span class="text-4xl">👂</span>
+                        <h3 class="text-xl font-bold text-cor-texto-claro mt-4 mb-2">Meditação dos Sons</h3>
+                        <p class="text-sm text-cor-texto-claro opacity-80 mb-4">5 Minutos | Expansão</p>
+                        <p class="text-sm text-cor-texto-claro mb-6 leading-relaxed">Treine sua mente para aceitar os estímulos ao seu redor.</p>
+                        <button data-meditation="sons" class="cta-button secondary w-full meditation-start-button">Começar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="blog" class="py-24 bg-[var(--fundo-principal)]">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-cor-titulo">Diário Naturalar</h2>
+                    <p class="text-lg text-[var(--fundo-card)] mt-4 max-w-2xl mx-auto leading-relaxed">
+                        Dicas, reflexões e guias para sua jornada de bem-estar.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+                        <img src="IMG/blog-cover-meditacao.png" alt="Pessoa meditando" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <span class="text-xs font-semibold uppercase text-[var(--cta-primaria)]">Mindfulness</span>
+                            <h3 class="text-xl font-bold text-cor-texto-claro mt-2 mb-3">5 Mitos sobre Meditação que Você Precisa Esquecer</h3>
+                            <p class="text-sm text-cor-texto-claro mb-6 leading-relaxed opacity-80">Não, você não precisa "esvaziar a mente". Entenda o que realmente é meditar.</p>
+                            <button class="font-bold text-[var(--fundo-secao-alternativa)] hover:text-white transition-colors blog-modal-button"
+                                data-title="5 Mitos sobre Meditação que Você Precisa Esquecer"
+                                data-image="IMG/blog-cover-meditacao.png"
+                                data-content="
+                                    <p>Se você já tentou meditar e sentiu que 'falhou', provavelmente foi por causa de um mito. A meditação é um treino mental simples, mas cercado de ideias erradas. Vamos quebrar os 5 maiores mitos agora mesmo.</p>
+                                    
+                                    <h3>Mito 1: 'Preciso esvaziar a mente'</h3>
+                                    <p>Esse é o mito que mais frustra as pessoas. A meditação não é sobre parar de pensar. Isso é impossível! O objetivo é apenas <strong>observar</strong> seus pensamentos. Imagine que seus pensamentos são nuvens passando no céu. Você não tenta parar as nuvens; você apenas senta e observa elas passarem. A prática é perceber que você se distraiu e, gentilmente, voltar o foco para a sua respiração.</p>
+                                    
+                                    <h3>Mito 2: 'Estou falhando se me distraio'</h3>
+                                    <p>Pelo contrário! O momento em que você percebe 'Opa, me distraí' <strong>é a meditação acontecendo</strong>. Esse é o 'bíceps' do seu cérebro sendo exercitado. O ato de perceber a distração e retornar o foco, sem julgamento, é a vitória. Se você fez isso uma vez, você meditou com sucesso.</p>
+                                    
+                                    <h3>Mito 3: 'Preciso de 1 hora por dia'</h3>
+                                    <p>Começar com 1 hora é como tentar correr uma maratona sem nunca ter treinado. Comece com <strong>5 minutos</strong>. A consistência é muito mais importante que a duração. É melhor meditar 5 minutos todos os dias do que 1 hora uma vez por mês. Use os exercícios do nosso 'Canto de Pausa'!</p>
+                                    
+                                    <h3>Mito 4: 'Meditação é religião'</h3>
+                                    <p>Embora muitas religiões usem práticas contemplativas, a meditação (especialmente o Mindfulness) pode ser uma prática 100% secular. É um exercício de higiene mental, como escovar os dentes ou fazer exercícios. O foco é treinar sua atenção e reduzir o estresse, não importa no que você acredita.</p>
+                                    
+                                    <h3>Mito 5: 'É só para quem é calmo ou 'zen''</h3>
+                                    <p>Dizer que você é 'muito ansioso' para meditar é como dizer que está 'muito sujo' para tomar banho. A meditação não é para quem *é* calmo; é para quem *quer* cultivar a calma. Ela é uma ferramenta poderosa justamente para quem tem a mente agitada, estressada e ansiosa.</p>
+                                    
+                                    <p>Então, que tal tentar? Esqueça a perfeição e apenas comece, 5 minutos por dia. Você não precisa de nada especial, apenas da sua respiração.</p>
+                                ">
+                                Ler Artigo &rarr;
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                        <img src="IMG/blog-cover-sono.png" alt="Chá e livro" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <span class="text-xs font-semibold uppercase text-[var(--cta-primaria)]">Rotina</span>
+                            <h3 class="text-xl font-bold text-cor-texto-claro mt-2 mb-3">Como Criar um Ritual Noturno para Dormir Melhor</h3>
+                            <p class="text-sm text-cor-texto-claro mb-6 leading-relaxed opacity-80">Pequenos hábitos que sinalizam ao seu corpo que é hora de descansar.</p>
+                            <button class="font-bold text-[var(--fundo-secao-alternativa)] hover:text-white transition-colors blog-modal-button"
+                                data-title="Como Criar um Ritual Noturno para Dormir Melhor"
+                                data-image="IMG/blog-cover-sono.png"
+                                data-content="
+                                    <p>Uma boa noite de sono não começa quando você deita a cabeça no travesseiro. Ela começa horas antes. Em um mundo de telas e estímulos, precisamos 'sinalizar' ao nosso cérebro que o dia acabou. Isso é um ritual noturno.</p>
+
+                                    <h3>Passo 1: Defina um Alarme para... Dormir</h3>
+                                    <p>Sim, um alarme para te lembrar de <strong>começar a relaxar</strong>. Se você precisa acordar às 6h, seu ritual deve começar às 21h (para dormir às 22h). Consistência é a chave de ouro para regular seu relógio biológico.</p>
+                                    
+                                    <h3>Passo 2: O Ambiente (O Santuário)</h3>
+                                    <p>Uma hora antes de dormir, prepare seu quarto. Luzes fracas e quentes (amarelas, nunca brancas ou azuis) sinalizam ao cérebro para produzir melatonina, o hormônio do sono. Tente manter a temperatura do quarto fresca e agradável.</p>
+                                    <img src='IMG/artigo-sono-ambiente.png' alt='Quarto aconchegante' class='w-full h-auto object-cover' />
+                                    
+                                    <h3>Passo 3: Desconexão Digital</h3>
+                                    <p>Essa é a regra mais difícil e a mais importante. A luz azul de celulares, tablets e TVs bloqueia ativamente a melatonina. Coloque o celular para carregar longe da cama (em outro cômodo, se possível) e se desconecte pelo menos 60 minutos antes de deitar.</p>
+                                    
+                                    <h3>Passo 4: Acalme o Corpo e a Mente</h3>
+                                    <p>Troque as telas por atividades analógicas. O que você faz aqui é pessoal, mas aqui vão ideias que funcionam:</p>
+                                    <ul>
+                                        <li><strong>Bebida Quente:</strong> Um chá de camomila ou melissa (sem cafeína!) aquece e relaxa o corpo.</li>
+                                        <li><strong>Banho Morno:</strong> Relaxa os músculos e a leve queda de temperatura corporal ao sair do banho induz o sono.</li>
+                                        <li><strong>Leitura Leve:</strong> Leia um livro físico (não no tablet!). Ficção ou algo leve é melhor que livros de trabalho.</li>
+                                        <li><strong>Journaling:</strong> Tire as preocupações da cabeça e coloque-as no papel. Escreva 3 coisas pelas quais você é grato(a) hoje.</li>
+                                    </ul>
+                                    
+                                    <h3>Passo 5: Respire</h3>
+                                    <p>Já na cama, faça 2 minutos de respiração focada. Use o nosso 'Canto de Pausa' para um exercício guiado. Isso oxigena o corpo e acalma a mente, preparando você para um sono profundo e reparador.</p>
+                                ">
+                                Ler Artigo &rarr;
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card" data-aos="fade-up" data-aos-delay="300">
+                        <img src="IMG/blog-cover-aromas.png" alt="Frascos de óleos essenciais" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <span class="text-xs font-semibold uppercase text-[var(--cta-primaria)]">Aromaterapia</span>
+                            <h3 class="text-xl font-bold text-cor-texto-claro mt-2 mb-3">Guia de Aromaterapia: 3 Óleos Essenciais para Começar</h3>
+                            <p class="text-sm text-cor-texto-claro mb-6 leading-relaxed opacity-80">Entenda os benefícios da Lavanda, Hortelã-Pimenta e Lemongrass.</p>
+                            <button class="font-bold text-[var(--fundo-secao-alternativa)] hover:text-white transition-colors blog-modal-button"
+                                data-title="Guia de Aromaterapia: 3 Óleos Essenciais para Começar"
+                                data-image="IMG/blog-cover-aromas.png"
+                                data-content="
+                                    <p>Aromaterapia é o uso terapêutico de óleos essenciais extraídos de plantas para promover o bem-estar físico e emocional. O cheiro certo pode, de fato, mudar seu dia. Mas com tantas opções, por onde começar?</p>
+                                    <p>Aqui estão os 3 óleos essenciais mais versáteis e perfeitos para iniciantes:</p>
+
+                                    <h3>1. Lavanda (O Relaxante Universal)</h3>
+                                    <p>Se você só pudesse escolher um óleo, seria este. A Lavanda é famosa por suas propriedades calmantes. É a sua melhor amiga na luta contra o estresse, a ansiedade e a insônia. Um verdadeiro abraço em forma de aroma.</p>
+                                    <ul>
+                                        <li><strong>Use para:</strong> Relaxar antes de dormir, aliviar a ansiedade, acalmar a pele.</li>
+                                        <li><strong>Como usar:</strong> Coloque 2-3 gotas no difusor 30 minutos antes de dormir ou pingue uma gota no seu travesseiro.</li>
+                                    </ul>
+                                    
+                                    <h3>2. Hortelã-Pimenta (O Despertador Natural)</h3>
+                                    <p>Sabe aquela moleza depois do almoço? A Hortelã-Pimenta é a solução. Seu aroma mentolado, fresco e forte é um estimulante natural. Ele ajuda a focar, dar energia e até a aliviar dores de cabeça tensionais.</p>
+                                    <ul>
+                                        <li><strong>Use para:</strong> Foco nos estudos/trabalho, energia, aliviar dor de cabeça.</li>
+                                        <li><strong>Como usar:</strong> Coloque 1 gota no difusor da sua mesa ou pingue 1 gota na palma da mão, esfregue e inale profundamente (cuidado com os olhos!).</li>
+                                    </ul>
+                                    
+                                    <h3>3. Lemongrass (Capim-Limão) (O Purificador Otimista)</h3>
+                                    <p>Com um cheiro cítrico e 'verde', o Lemongrass é como abrir a janela num dia de sol. Ele é edificante e purificador, ótimo para limpar o ar de energias 'pesadas', neutralizar odores e dar uma sensação de ânimo e otimismo.</p>
+                                    <ul>
+                                        <li><strong>Use para:</strong> Dar ânimo, purificar o ar, reduzir o estresse.</li>
+                                        <li><strong>Como usar:</strong> Perfeito para o difusor na sala de estar ou na cozinha. Algumas gotas criam uma atmosfera limpa e feliz.</li>
+                                    </ul>
+                                    
+                                    <img src='IMG/artigo-aromas-difusor.png' alt='Difusor de aromas' class='w-full h-auto object-cover' />
+                                    
+                                    <h3>Como Usar com Segurança</h3>
+                                    <p>A forma mais segura de começar é com um <strong>difusor ultrassônico</strong> (adicione 3-5 gotas na água). Se for usar na pele, <strong>nunca aplique o óleo puro!</strong> Dilua sempre em um 'óleo carreador' (como óleo de coco, amêndoas ou semente de uva) antes de aplicar.</p>
+                                ">
+                                Ler Artigo &rarr;
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="py-24 bg-[var(--fundo-secao-alternativa)]"> 
+            <div class="container mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl lg:text-4xl text-center font-bold" data-aos="fade-up">Dúvidas Comuns</h2>
+                <div class="faq-container mt-12 content-card" data-aos="fade-up" data-aos-delay="100">
+                    
+                    <div class="faq-item border-b border-[var(--cor-borda-suave)]">
+                        <button class="faq-question text-cor-titulo w-full flex justify-between items-center text-left p-6 font-semibold text-lg">
+                            <span>Como recebo o acesso ao curso/e-book?</span>
+                            <i data-feather="chevron-down" class="transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-answer overflow-hidden" style="max-height: 0px;">
+                            <p class="px-6 pt-2 pb-6 text-sm leading-relaxed">O acesso é 100% digital. Assim que seu pagamento for aprovado, você receberá um e-mail da plataforma (Kiwify) com seu link de acesso, login e senha.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item border-b border-[var(--cor-borda-suave)]">
+                        <button class="faq-question text-cor-titulo w-full flex justify-between items-center text-left p-6 font-semibold text-lg">
+                            <span>É seguro comprar por esses links?</span>
+                            <i data-feather="chevron-down" class="transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-answer overflow-hidden" style="max-height: 0px;">
+                            <p class="px-6 pt-2 pb-6 text-sm leading-relaxed">Sim! Todos os links levam para a plataforma de pagamento da Kiwify, um dos maiores e mais seguros gateways de pagamento do Brasil, com criptografia e segurança de dados.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item border-b border-[var(--cor-borda-suave)]">
+                        <button class="faq-question text-cor-titulo w-full flex justify-between items-center text-left p-6 font-semibold text-lg">
+                            <span>Esses produtos são do Naturalar?</span>
+                            <i data-feather="chevron-down" class="transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-answer overflow-hidden" style="max-height: 0px;">
+                            <p class="px-6 pt-2 pb-6 text-sm leading-relaxed">Nós fazemos uma curadoria e indicamos produtos que confiamos. Esses são produtos de parceiros incríveis (indicados em cada item), e nós ganhamos uma pequena comissão se você comprar por aqui, sem custo extra para você.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question text-cor-titulo w-full flex justify-between items-center text-left p-6 font-semibold text-lg">
+                            <span>E se eu não gostar do produto?</span>
+                            <i data-feather="chevron-down" class="transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-answer overflow-hidden" style="max-height: 0px;">
+                            <p class="px-6 pt-2 pb-6 text-sm leading-relaxed">Todos os produtos digitais indicados têm uma garantia incondicional de 7 dias. Se você não gostar por qualquer motivo, pode pedir o reembolso total diretamente na plataforma, sem burocracia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer id="contato" class="py-16 bg-[var(--fundo-escuro)] text-[var(--cor-texto-claro)]">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                 <div class="grid grid-cols-1">
+                     <div>
+                         <h4 class="text-2xl font-bold mb-4">Naturalar</h4>
+                         <p class="max-w-md leading-relaxed opacity-80">Criando santuários pessoais, um item de cada vez.</p>
+                     </div>
+                 </div>
+                 <hr class="border-[rgba(253, 252, 254, 0.1)] my-8" />
+                 <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                     <div>
+                        <p class="text-sm opacity-60">&copy; 2025 Naturalar. Todos os direitos reservados.</p>
+                        <p class="text-xs opacity-40 mt-1">Como Afiliado, o Naturalar ganha comissões por compras qualificadas.</p>
+                     </div>
+                     <div class="flex space-x-4 mt-4 md:mt-0">
+                         <a href="https://www.instagram.com/naturallar_?igsh=MXZidjQ1NGg2cWF2bQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--cta-secundaria)] transition-colors opacity-70 hover:opacity-100" aria-label="Instagram">
+                             <i data-feather="instagram"></i>
+                         </a>
+                     </div>
+                 </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <div id="meditation-player" class="fixed inset-0 z-[99] bg-[var(--fundo-principal)] flex items-center justify-center p-4 hidden opacity-0">
+        <button id="close-meditation" class="absolute top-6 right-6 text-[var(--fundo-card)] hover:text-[var(--cor-titulo)] transition-colors" aria-label="Fechar player">
+            <i data-feather="x" class="w-10 h-10"></i>
+        </button>
+
+        <div class="container mx-auto max-w-2xl text-center">
+            
+            <div id="content-respiracao" class="meditation-content hidden">
+                <h2 class="text-3xl lg:text-4xl font-bold text-cor-titulo mb-4">Foco na Respiração</h2>
+                <p class="text-lg text-[var(--fundo-card)] mb-8 leading-relaxed">Sente-se confortavelmente. Feche os olhos. Apenas observe o ar entrando e saindo.</p>
+                <div id="timer-respiracao" class="text-7xl font-bold text-cor-titulo mb-8">05:00</div>
+                <p class="text-sm text-[var(--fundo-card)] max-w-md mx-auto">Quando a mente divagar (e ela vai), gentilmente traga o foco de volta para a respiração.</p>
+            </div>
+
+            <div id="content-4-4-4" class="meditation-content hidden">
+                <h2 class="text-3xl lg:text-4xl font-bold text-cor-titulo mb-4">Respiração 4-4-4</h2>
+                <p class="text-lg text-[var(--fundo-card)] mb-8 leading-relaxed">Siga o guia visual e o texto. Mantenha o ritmo.</p>
+                
+                <div class="flex justify-center items-center mb-8">
+                    <div class="breather-circle rounded-full flex items-center justify-center p-4">
+                        <span id="breather-text" class="text-4xl font-bold text-[var(--cor-texto-claro)]">Pronto?</span>
+                    </div>
+                </div>
+                
+                <div id="timer-4-4-4" class="text-5xl font-bold text-cor-titulo">03:00</div>
+            </div>
+
+            <div id="content-sons" class="meditation-content hidden">
+                <h2 class="text-3xl lg:text-4xl font-bold text-cor-titulo mb-4">Meditação dos Sons</h2>
+                <p class="text-lg text-[var(--fundo-card)] mb-8 leading-relaxed">Feche os olhos e apenas escute. Não julgue ou identifique, apenas ouça.</p>
+                <div id="timer-sons" class="text-7xl font-bold text-cor-titulo mb-8">05:00</div>
+                <p class="text-sm text-[var(--fundo-card)] max-w-md mx-auto">Perceba os sons distantes, os próximos, e o silêncio entre eles.</p>
+            </div>
+
+        </div>
+    </div>
+    <div id="product-modal" class="fixed inset-0 z-[100] bg-[var(--fundo-principal)] bg-opacity-90 backdrop-blur-sm flex items-start justify-center p-4 pt-10 overflow-y-auto hidden opacity-0">
+        
+        <div class="w-full max-w-2xl bg-[var(--fundo-secao-alternativa)] rounded-2xl shadow-xl overflow-hidden max-h-[90vh] overflow-y-auto">
+            <div class="relative">
+                <button id="close-product-modal" class="absolute top-4 right-4 text-[var(--fundo-card)] hover:text-[var(--cor-titulo)] transition-colors z-10" aria-label="Fechar Modal">
+                    <i data-feather="x" class="w-8 h-8"></i>
+                </button>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <div class="md:order-2">
+                        <img id="modal-image" src="IMG/curso-meditacao.png" alt="Produto" class="w-full h-40 md:h-full md:min-h-[400px] object-cover">
+                    </div>
+
+                    <div class="p-6 md:order-1">
+                        <h2 id="modal-title" class="text-2xl font-bold text-cor-titulo">Título do Produto</h2>
+                        <p id="modal-producer" class="text-sm text-[var(--cta-primaria)] font-semibold mb-3">Por Produtor</p>
+                        
+                        <p class="text-base text-[var(--fundo-card)] font-semibold mb-3">Principais Benefícios:</p>
+                        
+                        <ul id="modal-benefits-list" class="text-sm text-cor-titulo mb-4">
+                            </ul>
+
+                        <div class="flex items-end justify-between mb-5">
+                            <span class="text-sm text-[var(--fundo-card)]">Preço:</span>
+                            <p id="modal-price" class="text-3xl font-bold text-cor-titulo">R$ 97,00</p>
+                        </div>
+                        
+                        <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="cta-button w-full text-center text-base">
+                            Ir para a Página de Vendas
+                        </a>
+                        <p class="text-xs text-gray-500 text-center mt-3">Você será redirecionado para um site seguro.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="blog-modal" class="fixed inset-0 z-[100] bg-[var(--fundo-principal)] bg-opacity-90 backdrop-blur-sm flex items-start justify-center p-4 hidden opacity-0">
+        
+        <div class="w-full max-w-3xl bg-[var(--fundo-secao-alternativa)] rounded-2xl shadow-xl overflow-hidden max-h-[90vh] overflow-y-auto" data-aos="fade-up">
+            <div class="relative">
+                <button id="close-blog-modal" class="absolute top-4 right-4 text-[var(--fundo-card)] hover:text-[var(--cor-titulo)] transition-colors z-10" aria-label="Fechar Artigo">
+                    <i data-feather="x" class="w-8 h-8"></i>
+                </button>
+                
+                <img id="blog-modal-image" src="IMG/blog-cover-meditacao.png" alt="Capa do Artigo" class="w-full h-64 object-cover">
+                
+                <div class="p-6 sm:p-10">
+                    <h2 id="blog-modal-title" class="text-3xl lg:text-4xl font-bold text-cor-titulo mb-6">Título do Artigo</h2>
+                    <div id="blog-modal-content" class="article-content">
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="fixed bottom-6 right-6 z-40">
+        <button id="chat-bubble" class="chat-bubble w-16 h-16 rounded-full flex items-center justify-center cursor-pointer transition-transform hover:scale-110" aria-label="Abrir Chat">
+            <i data-feather="message-square" class="w-8 h-8"></i>
+        </button>
+
+        <div id="chat-window" class="chat-window fixed bottom-24 right-6 w-80 sm:w-96 rounded-xl overflow-hidden transition-all duration-300 transform scale-95 opacity-0 pointer-events-none">
+            <div class="chat-header p-4 flex justify-between items-center">
+                <h3 class="font-bold text-lg font-heading">Assistente Naturalar</h3>
+                <button id="close-chat" class="opacity-70 hover:opacity-100">
+                    <i data-feather="x"></i>
+                </button>
+            </div>
+
+            <div class="p-4 h-96 flex flex-col">
+                <div id="chat-messages" class="flex-grow space-y-3 overflow-y-auto pr-2 flex flex-col">
+                    <div class="flex">
+                        <div class="p-3 rounded-lg max-w-xs chat-message-bot rounded-bl-none">
+                            <p class="text-sm">Olá! 🌿 Sou sua assistente virtual. Como posso te ajudar a encontrar mais bem-estar hoje?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="chat-suggestions-area" class="pt-4 mt-2 border-t border-[rgba(32,35,28,0.04)]">
+                    <p class="text-xs text-gray-500 font-semibold uppercase mb-3">Sugestões rápidas:</p>
+                    
+                    <div class="relative">
+                        <button id="chat-scroll-left" class="chat-scroll-button absolute -left-3 top-1/2 -translate-y-1/2 z-10 opacity-0 pointer-events-none">
+                            <i data-feather="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <button id="chat-scroll-right" class="chat-scroll-button absolute -right-3 top-1/2 -translate-y-1/2 z-10">
+                            <i data-feather="chevron-right" class="w-5 h-5"></i>
+                        </button>
+
+                        <div id="chat-suggestions-carousel" class="flex space-x-2 overflow-x-auto carousel-container pb-1">
+                            <button class="chat-suggestion text-sm text-left font-medium p-2 rounded-lg">Qual produto indica para ansiedade?</button>
+                            <button class="chat-suggestion text-sm text-left font-medium p-2 rounded-lg">Quero criar novos hábitos, tem algo?</button>
+                            <button class="chat-suggestion text-sm text-left font-medium p-2 rounded-lg">Como funciona o Turbo Fit 30?</button>
+                            <button class="chat-suggestion text-sm text-left font-medium p-2 rounded-lg">O que é o Naturalar?</button>
+                            <button class="chat-suggestion text-sm text-left font-medium p-2 rounded-lg">Qual o Instagram?</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio-respiracao" src="audio/med1.mp3" loop preload="auto"></audio>
+    <audio id="audio-4-4-4" src="audio/med4.mp3" loop preload="auto"></audio>
+    <audio id="audio-sons" src="audio/med2.mp3" loop preload="auto"></audio>
+
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            feather.replace();
+
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50,
+            });
+
+            // --- HEADER SCROLL ---
+            const header = document.getElementById('main-header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('header-scrolled');
+                } else {
+                    header.classList.remove('header-scrolled');
+                }
+            });
+
+            // --- MENU MOBILE ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // --- FAQ Accordion ---
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+                const icon = question.querySelector('i[data-feather="chevron-down"]');
+                question.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item && otherItem.classList.contains('active')) {
+                            otherItem.classList.remove('active');
+                            otherItem.querySelector('.faq-answer').style.maxHeight = '0px';
+                            otherItem.querySelector('i[data-feather="chevron-down"]').style.transform = 'rotate(0deg)';
+                        }
+                    });
+                    item.classList.toggle('active', !isActive);
+                    if (!isActive) {
+                        answer.style.maxHeight = answer.scrollHeight + 'px';
+                        icon.style.transform = 'rotate(180deg)';
+                    } else {
+                        answer.style.maxHeight = '0px';
+                        icon.style.transform = 'rotate(0deg)';
+                    }
+                });
+            });
+            
+            // --- LÓGICA DO CARROSSEL DE PRODUTOS DIGITAIS ---
+            const digitalCarousel = document.getElementById('digital-carousel');
+            const digitalScrollLeft = document.getElementById('digital-scroll-left');
+            const digitalScrollRight = document.getElementById('digital-scroll-right');
+            if (digitalCarousel) {
+                // w-72 (288px) + space-x-8 (32px) = 320
+                const scrollAmount = 320; 
+                digitalScrollLeft.addEventListener('click', () => {
+                    digitalCarousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+                });
+                digitalScrollRight.addEventListener('click', () => {
+                    digitalCarousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                });
+            }
+            
+            // --- LÓGICA DO CHATBOT ---
+            const chatBubble = document.getElementById('chat-bubble');
+            const chatWindow = document.getElementById('chat-window');
+            const closeChat = document.getElementById('close-chat');
+            const chatMessages = document.getElementById('chat-messages');
+            const suggestionsArea = document.getElementById('chat-suggestions-area');
+            
+            const suggestionsCarousel = document.getElementById('chat-suggestions-carousel');
+            const chatScrollLeft = document.getElementById('chat-scroll-left');
+            const chatScrollRight = document.getElementById('chat-scroll-right');
+
+            chatBubble.addEventListener('click', () => {
+                chatWindow.classList.toggle('opacity-0');
+                chatWindow.classList.toggle('scale-95');
+                chatWindow.classList.toggle('pointer-events-none');
+            });
+            closeChat.addEventListener('click', () => {
+                chatWindow.classList.add('opacity-0');
+                chatWindow.classList.add('scale-95');
+                chatWindow.classList.add('pointer-events-none');
+            });
+
+            function appendMessage(text, isUser = false) {
+                const messageWrapper = document.createElement('div');
+                messageWrapper.classList.add('flex', 'w-full');
+                const messageBubble = document.createElement('div');
+                messageBubble.classList.add('p-3', 'rounded-lg', 'max-w-xs', 'text-sm');
+                messageBubble.textContent = text;
+                if (isUser) {
+                    messageBubble.classList.add('chat-message-user', 'rounded-br-none');
+                    messageWrapper.classList.add('justify-end');
+                } else {
+                    messageBubble.classList.add('chat-message-bot', 'rounded-bl-none');
+                    messageWrapper.classList.add('justify-start');
+                }
+                messageWrapper.appendChild(messageBubble);
+                chatMessages.appendChild(messageWrapper);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            function getBotReply(question) {
+                suggestionsArea.style.display = 'none';
+                let reply = "Desculpe, não entendi bem. Pode tentar perguntar de outra forma?";
+                const q = question.toLowerCase();
+
+                if (q.includes("ansiedade")) {
+                    reply = "Para ansiedade, nossa principal indicação é o 'Método Vencendo a Ansiedade'. É um curso que te guia passo a passo. 🌿";
+                } else if (q.includes("hábitos")) {
+                    reply = "Temos sim! O e-book 'Hábitos Que Transformam' é um guia prático para quem quer parar de procrastinar e construir uma rotina com mais foco.";
+                } else if (q.includes("turbo fit")) {
+                    reply = "O 'Turbo Fit 30' é um programa completo de 30 dias que une treinos em casa, plano alimentar e até um módulo com psicóloga. É ótimo para quem quer emagrecer com saúde!";
+                } else if (q.includes("o que é o naturalar")) {
+                    reply = "O Naturalar é o seu santuário digital! Nós fazemos uma curadoria de conteúdo (como nosso blog e meditações) e indicamos os melhores produtos digitais para te ajudar a ter uma vida com mais calma e foco.";
+                } else if (q.includes("instagram")) {
+                    reply = "Claro! Nosso Instagram é @naturallar_ . Segue a gente lá para mais dicas de bem-estar!";
+                }
+                
+                setTimeout(() => {
+                    appendMessage(reply, false);
+                    suggestionsArea.style.display = 'block';
+                }, 900);
+            }
+
+            document.querySelectorAll('.chat-suggestion').forEach(button => {
+                button.addEventListener('click', () => {
+                    const question = button.textContent;
+                    appendMessage(question, true);
+                    getBotReply(question);
+                });
+            });
+
+            if (suggestionsCarousel) {
+                const scrollAmount = 150;
+                chatScrollLeft.addEventListener('click', () => {
+                    suggestionsCarousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+                });
+                chatScrollRight.addEventListener('click', () => {
+                    suggestionsCarousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                });
+
+                suggestionsCarousel.addEventListener('scroll', () => {
+                    const maxScroll = suggestionsCarousel.scrollWidth - suggestionsCarousel.clientWidth;
+                    if (suggestionsCarousel.scrollLeft > 0) {
+                        chatScrollLeft.classList.remove('opacity-0', 'pointer-events-none');
+                    } else {
+                        chatScrollLeft.classList.add('opacity-0', 'pointer-events-none');
+                    }
+                    if (suggestionsCarousel.scrollLeft >= maxScroll - 5) {
+                        chatScrollRight.classList.add('opacity-0', 'pointer-events-none');
+                    } else {
+                        chatScrollRight.classList.remove('opacity-0', 'pointer-events-none');
+                    }
+                });
+            }
+
+
+            // --- [LÓGICA DO PLAYER DE MEDITAÇÃO COM ÁUDIO] ---
+            const meditationPlayer = document.getElementById('meditation-player');
+            const closeMeditationButton = document.getElementById('close-meditation');
+            const startButtons = document.querySelectorAll('.meditation-start-button');
+            const meditationContents = document.querySelectorAll('.meditation-content');
+
+            const audioRespiracao = document.getElementById('audio-respiracao');
+            const audio444 = document.getElementById('audio-4-4-4');
+            const audioSons = document.getElementById('audio-sons');
+            const allAudios = [audioRespiracao, audio444, audioSons];
+
+            const contentRespiracao = document.getElementById('content-respiracao');
+            const content444 = document.getElementById('content-4-4-4');
+            const contentSons = document.getElementById('content-sons');
+            
+            const timerRespiracaoEl = document.getElementById('timer-respiracao');
+            const timer444El = document.getElementById('timer-4-4-4');
+            const timerSonsEl = document.getElementById('timer-sons');
+            const breatherTextEl = document.getElementById('breather-text');
+            
+            let timerInterval = null;
+            let breatherInterval = null;
+            let totalSeconds = 0;
+
+            function formatTime(seconds) {
+                const min = Math.floor(seconds / 60);
+                const sec = seconds % 60;
+                return `${min < 10 ? '0' : ''}${min}:${sec < 10 ? '0' : ''}${sec}`;
+            }
+
+            function stopAllActivity() {
+                clearInterval(timerInterval);
+                clearInterval(breatherInterval);
+                timerInterval = null;
+                breatherInterval = null;
+                
+                allAudios.forEach(audio => {
+                    audio.pause();
+                    audio.currentTime = 0;
+                });
+            }
+
+            function startTimer(duration, timerElement) {
+                totalSeconds = duration;
+                timerElement.innerHTML = formatTime(totalSeconds);
+
+                timerInterval = setInterval(() => {
+                    if (totalSeconds > 0) {
+                        totalSeconds--;
+                        timerElement.innerHTML = formatTime(totalSeconds);
+                    } else {
+                        timerElement.innerHTML = "Feito!";
+                        stopAllActivity();
+                    }
+                }, 1000);
+            }
+            
+            function startBreatherGuide() {
+                const updateText = () => {
+                    breatherTextEl.textContent = "Inspire...";
+                    setTimeout(() => {
+                        breatherTextEl.textContent = "Segure...";
+                    }, 4000); // 4s para inspirar
+                    setTimeout(() => {
+                        breatherTextEl.textContent = "Expire...";
+                    }, 8000); // 4s para segurar
+                };
+                updateText(); 
+                breatherInterval = setInterval(updateText, 12000); 
+            }
+
+            function openMeditationPlayer(type) {
+                stopAllActivity(); 
+                meditationContents.forEach(content => content.classList.add('hidden'));
+
+                if (type === 'respiracao') {
+                    contentRespiracao.classList.remove('hidden');
+                    startTimer(300, timerRespiracaoEl); // 5 minutos
+                    audioRespiracao.volume = 1.0; 
+                    audioRespiracao.play();
+                } else if (type === '4-4-4') {
+                    content444.classList.remove('hidden');
+                    startTimer(180, timer444El); // 3 minutos
+                    startBreatherGuide();
+                    audio444.volume = 1.0; 
+                    audio444.play();
+                } else if (type === 'sons') {
+                    contentSons.classList.remove('hidden');
+                    startTimer(300, timerSonsEl); // 5 minutos
+                    audioSons.volume = 1.0; 
+                    audioSons.play();
+                }
+                
+                meditationPlayer.classList.remove('hidden');
+                setTimeout(() => meditationPlayer.classList.remove('opacity-0'), 10);
+            }
+
+            function closeMeditationPlayer() {
+                meditationPlayer.classList.add('opacity-0');
+                stopAllActivity(); 
+                setTimeout(() => meditationPlayer.classList.add('hidden'), 300); 
+            }
+
+            startButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    openMeditationPlayer(button.dataset.meditation);
+                });
+            });
+
+            closeMeditationButton.addEventListener('click', closeMeditationPlayer);
+
+
+            // --- LÓGICA DO MODAL DE PRODUTO ---
+            const productModal = document.getElementById('product-modal');
+            const closeProductModalButton = document.getElementById('close-product-modal');
+            const productModalButtons = document.querySelectorAll('.product-modal-button');
+
+            const modalImage = document.getElementById('modal-image');
+            const modalTitle = document.getElementById('modal-title');
+            const modalProducer = document.getElementById('modal-producer');
+            const modalBenefitsList = document.getElementById('modal-benefits-list');
+            const modalPrice = document.getElementById('modal-price');
+            const modalLink = document.getElementById('modal-link');
+
+            function openProductModal(button) {
+                const data = button.dataset;
+                
+                modalImage.src = data.img;
+                modalTitle.textContent = data.title;
+                modalProducer.textContent = data.producer;
+                modalPrice.textContent = data.price;
+                modalLink.href = data.link;
+
+                modalBenefitsList.innerHTML = ''; 
+                const benefits = data.benefits.split('<li>').slice(1); 
+                benefits.forEach(benefit => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<i data-feather="check-circle"></i> ${benefit.replace('</li>', '')}`;
+                    modalBenefitsList.appendChild(li);
+                });
+                feather.replace(); 
+
+                productModal.classList.remove('hidden');
+                setTimeout(() => productModal.classList.remove('opacity-0'), 10);
+            }
+
+            function closeProductModal() {
+                productModal.classList.add('opacity-0');
+                setTimeout(() => productModal.classList.add('hidden'), 300);
+            }
+
+            productModalButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    openProductModal(button);
+                });
+            });
+
+            closeProductModalButton.addEventListener('click', closeProductModal);
+
+            productModal.addEventListener('click', (e) => {
+                if (e.target === productModal) {
+                    closeProductModal();
+                }
+            });
+
+            // --- [NOVA LÓGICA] MODAL DE BLOG ---
+            const blogModal = document.getElementById('blog-modal');
+            const closeBlogModalButton = document.getElementById('close-blog-modal');
+            const blogModalButtons = document.querySelectorAll('.blog-modal-button');
+
+            const blogModalImage = document.getElementById('blog-modal-image');
+            const blogModalTitle = document.getElementById('blog-modal-title');
+            const blogModalContent = document.getElementById('blog-modal-content');
+
+            function openBlogModal(button) {
+                const data = button.dataset;
+                
+                blogModalImage.src = data.image;
+                blogModalTitle.textContent = data.title;
+                blogModalContent.innerHTML = data.content; // Injeta o HTML do artigo
+
+                blogModal.classList.remove('hidden');
+                setTimeout(() => blogModal.classList.remove('opacity-0'), 10);
+            }
+
+            function closeBlogModal() {
+                blogModal.classList.add('opacity-0');
+                setTimeout(() => blogModal.classList.add('hidden'), 300);
+            }
+
+            blogModalButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    openBlogModal(button);
+                });
+            });
+
+            closeBlogModalButton.addEventListener('click', closeBlogModal);
+
+            blogModal.addEventListener('click', (e) => {
+                if (e.target === blogModal) {
+                    closeBlogModal();
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
